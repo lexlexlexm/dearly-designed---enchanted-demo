@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Behind the magic · Amelia &amp; Julian</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../admin-dashboard.css?v=dashboard2"><script defer src="../demo-data.js"></script><script defer src="../demo-qr.js"></script><script defer src="../admin.js?v=dashboard2"></script></head>
+<body class="admin-page"><main class="admin">
+<header class="admin-top"><div><a class="back-wedding" href="../">← Back to the wedding</a><h1>Behind the Magic</h1><p class="admin-couple">Amelia &amp; Julian</p></div><div id="admin-date" hidden><span id="wedding-date-label"></span><strong id="wedding-countdown"></strong></div></header>
+<section id="login"><h2>Administration</h2><div class="demo-credentials"><strong>Portfolio demo — sign in with the sample credentials</strong><p>Email: <code>demo@example.com</code><br>Password: <code>WeddingDemo2027!</code></p><p>All guests are fictional. Changes only affect this browser.</p><button type="button" id="fill-demo-login">Fill demo credentials</button></div><form id="signin"><label>Administrator email<input name="email" type="email" autocomplete="username" required></label><label>Administrator password<input name="password" type="password" autocomplete="current-password" required></label><button>Sign in</button></form></section>
+<div id="editor" hidden>
+<div class="admin-navigation"><nav class="admin-tabs" aria-label="Administration views" role="tablist"><button type="button" id="dashboard-tab" role="tab" aria-controls="dashboard-panel" aria-selected="true">RSVP Dashboard</button><button type="button" id="website-tab" role="tab" aria-controls="website-panel" aria-selected="false" tabindex="-1">Website Editor</button></nav><div class="toolbar"><button id="refresh" type="button">Refresh</button><button id="reset-demo" type="button">Reset demo data</button><button id="logout" type="button">Sign out</button></div></div>
+<div id="dashboard-panel" role="tabpanel" aria-labelledby="dashboard-tab">
+<section class="guest-dashboard" aria-labelledby="guest-title">
+  <header class="guest-dashboard-header">
+    <div><h2 id="guest-title">The Guest Book</h2><p class="subtle"><span id="kpi-households">0</span> invitations / households</p></div>
+    <img class="guest-book-portrait" src="../gallery/reading-together.webp" alt="" loading="lazy">
+    <img class="guest-butterfly" src="../garden-butterfly-blue.webp" alt="" aria-hidden="true">
+    <img class="guest-butterfly guest-butterfly-cream" src="../garden-butterfly-cream.webp" alt="" aria-hidden="true">
+  </header>
+  <div class="guest-kpis" aria-label="Guest list overview">
+    <button type="button" class="guest-kpi kpi-all is-selected" data-guest-filter="all" aria-pressed="true"><span>Invited</span><strong id="kpi-total">0</strong></button>
+    <button type="button" class="guest-kpi kpi-yes" data-guest-filter="yes" aria-pressed="false"><span>Joyfully attending</span><strong id="kpi-yes">0</strong></button>
+    <button type="button" class="guest-kpi kpi-no" data-guest-filter="no" aria-pressed="false"><span>Regretfully declined</span><strong id="kpi-no">0</strong></button>
+    <button type="button" class="guest-kpi kpi-pending" data-guest-filter="pending" aria-pressed="false"><span>Awaiting reply</span><strong id="kpi-pending">0</strong></button>
+  </div>
+  <div class="dashboard-visuals">
+    <section class="visual-panel clock-panel" aria-labelledby="clock-title">
+      <h3 id="clock-title">RSVP completion</h3>
+      <div class="pocket-watch" id="guest-progress-track" role="progressbar" aria-label="RSVP response rate" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="watch-crown" aria-hidden="true"></div><div class="watch-dial"><div class="watch-face"><strong id="kpi-rate">0%</strong><span id="response-count">0 of 0 responded</span></div></div>
+      </div>
+    </section>
+    <section class="visual-panel candle-panel" aria-labelledby="candle-title">
+      <div class="visual-heading"><h3 id="candle-title">RSVP milestones</h3><span id="candle-rate">0% complete</span></div>
+      <div class="candle-shelf" id="candle-shelf" aria-hidden="true"></div>
+      <p id="candle-caption" class="subtle">A candle lights at every 10% milestone.</p>
+    </section>
+    <section class="visual-panel catering-panel" aria-labelledby="catering-title">
+      <h3 id="catering-title">Catering</h3>
+      <p class="diet-count"><strong id="kpi-diet">0</strong> attending guests with dietary notes</p>
+      <ul id="diet-summary" class="diet-summary"></ul>
+      <p class="subtle diet-disclaimer">Note keywords may overlap. Use the full notes for the caterer.</p>
+      <button id="catering-csv" type="button" class="guest-text-link">Download catering report (CSV)</button>
+    </section>
+  </div>
+  <div class="guest-table-heading">
+    <div><h3>Guest invitations</h3><p id="guest-summary" class="subtle"></p></div>
+    <button id="csv" type="button">Download RSVP spreadsheet (CSV)</button>
+  </div>
+  <div class="guest-table-tools">
+    <label>Search guest list<input id="guest-search" type="search" placeholder="Name, household or dietary note"></label>
+    <label>Response<select id="guest-filter"><option value="all">All responses</option><option value="yes">Attending</option><option value="no">Declined</option><option value="pending">Awaiting reply</option></select></label>
+  </div>
+  <p class="subtle">Guests can find their invitation by full name, even with one small typo. Returning guests can review and update their previous answers. The reset option is still available to the administrator.</p>
+  <div class="scroll-table guest-list-scroll" tabindex="0" aria-label="Scrollable guest list"><table class="guest-table"><thead><tr><th>Name</th><th>Household</th><th>Response</th><th>Dietary notes</th><th>Actions</th></tr></thead><tbody id="guests"></tbody></table></div>
+  <details class="dashboard-disclosure"><summary>Add or import guests</summary>  <div class="guest-control-grid">
+    <section class="guest-panel guest-import">
+      <div class="guest-panel-title"><h3>Import your guest list</h3><button id="csv-template" type="button" class="guest-text-link">Download CSV template</button></div>
+      <p class="subtle">Use a Name column (or First Name and Last Name) and an optional Household column. Existing guests and responses will never be overwritten by an import.</p>
+      <label class="csv-file-label">Choose guest list CSV<input type="file" id="csv-file" accept=".csv,text/csv"></label>
+      <div class="guest-button-row"><button type="button" id="csv-preview-button">Preview CSV</button><button type="button" id="csv-import-button" hidden>Import guest list</button></div>
+      <div id="csv-preview" hidden aria-live="polite"><p id="csv-preview-summary" class="subtle"></p><div class="scroll-table csv-preview-table"><table><thead><tr><th>Row</th><th>Name</th><th>Household</th><th>Result</th></tr></thead><tbody id="csv-preview-body"></tbody></table></div><p id="csv-preview-more" class="subtle"></p></div>
+      <p id="csv-feedback" role="status" aria-live="polite"></p>
+    </section>
+    <section class="guest-panel">
+      <h3>Add a guest</h3>
+      <form id="guest-form"><label>Full name<input name="name" required maxlength="120"></label><label>Household label (optional)<input name="household" maxlength="120" placeholder="e.g. Smith family 1"></label><button>Add guest</button></form>
+      <p class="subtle">Use the same unique household label for everyone invited together. Leave it blank for an individual invitation.</p>
+    </section>
+  </div>
+</details>
+  <details class="dashboard-disclosure"><summary>Invitation QR code</summary><div class="qr-details"><p>This QR code points to the current demo URL, not the original wedding.</p><img class="qr-img" id="demo-qr" alt="QR code for this demo website"><p><a id="demo-qr-download" download="enchanted-demo-invitation-qr.png">Download PNG</a></p><button id="copy-invitation" type="button">Copy invitation link</button></div></details>
+</section>
+<dialog id="guest-edit-dialog" aria-labelledby="guest-edit-title">
+  <form id="guest-edit-form"><h3 id="guest-edit-title">Edit RSVP</h3>
+    <p id="guest-edit-name"></p><label>Response<select name="response"><option value="">Awaiting reply</option><option value="yes">Attending</option><option value="no">Declined</option></select></label>
+    <label>Dietary notes<textarea name="diet" rows="3" maxlength="1000"></textarea></label>
+    <p class="subtle">Dietary notes are saved for attending guests only.</p><p id="guest-edit-error" role="status"></p>
+    <div class="guest-button-row"><button type="submit">Save RSVP</button><button id="guest-edit-cancel" type="button">Cancel</button></div>
+  </form>
+</dialog>
+</div>
+<div id="website-panel" role="tabpanel" aria-labelledby="website-tab" hidden>
+<div class="website-editor-title"><div><h2>Website Editor</h2><p class="subtle">Edit example wedding details, photo links and wedding party. Saved changes are local to this browser.</p></div><button type="submit" form="content-form">Save website content</button></div>
+<details class="dashboard-disclosure"><summary>Photographs &amp; music</summary><div class="editor-section"><p id="upload-status"></p><p>This demo supports editing image URLs. Uploads and production storage are not connected.</p><button id="add-photo">Add a gallery photo slot</button><div id="uploads"></div></div></details>
+<form id="content-form"><details class="dashboard-disclosure" open><summary>Wedding details</summary><div class="editor-section" id="fields"></div></details><details class="dashboard-disclosure"><summary>Wedding party</summary><div class="editor-section" id="party-fields"></div></details><details class="dashboard-disclosure"><summary>Advanced content editor</summary><div class="editor-section"><label>Website content (JSON)<textarea id="raw" rows="12" spellcheck="false"></textarea></label><button type="button" id="apply-raw">Apply JSON to editor</button></div></details><button>Save website content</button></form></div>
+</div><p class="message" id="message" role="status" aria-live="polite"></p></main></body></html>

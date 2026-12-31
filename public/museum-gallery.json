@@ -1,0 +1,94 @@
+{
+  "hero": "/gallery/hero-kiss.webp",
+  "legacyHero": "/gallery/hero-kiss.webp",
+  "legacyGallery": [],
+  "photos": [
+    {
+      "src": "/gallery/riverside-laughter.webp",
+      "alt": "Laughing together by the river",
+      "span": 3
+    },
+    {
+      "src": "/gallery/original-portrait.webp",
+      "alt": "A portrait at the historic manor",
+      "span": 6,
+      "feature": "landscape"
+    },
+    {
+      "src": "/gallery/walking-together.webp",
+      "alt": "Walking hand in hand",
+      "span": 3
+    },
+    {
+      "src": "/gallery/fountain-color.webp",
+      "alt": "Together beside a fountain",
+      "span": 3
+    },
+    {
+      "src": "/gallery/outdoor-dip.webp",
+      "alt": "A joyful romantic dip",
+      "span": 6,
+      "feature": "portrait"
+    },
+    {
+      "src": "/gallery/fountain-monochrome.webp",
+      "alt": "A monochrome fountain portrait",
+      "span": 3
+    },
+    {
+      "src": "/gallery/library-books.webp",
+      "alt": "Exploring the antique library",
+      "span": 3
+    },
+    {
+      "src": "/gallery/library-embrace.webp",
+      "alt": "A tender embrace",
+      "span": 3
+    },
+    {
+      "src": "/gallery/library-embrace-monochrome.webp",
+      "alt": "A quiet black-and-white portrait",
+      "span": 3
+    },
+    {
+      "src": "/gallery/reading-together.webp",
+      "alt": "Reading together",
+      "span": 3
+    },
+    {
+      "src": "/gallery/library-twirl.webp",
+      "alt": "Dancing in the library",
+      "span": 4
+    },
+    {
+      "src": "/gallery/hero-kiss.webp",
+      "alt": "A cinematic kiss",
+      "span": 4
+    },
+    {
+      "src": "/gallery/library-twirl-monochrome.webp",
+      "alt": "A black-and-white dance",
+      "span": 4
+    },
+    {
+      "src": "/gallery/library-browsing.webp",
+      "alt": "Browsing the shelves",
+      "span": 3
+    },
+    {
+      "src": "/gallery/alley-dance.webp",
+      "alt": "Dancing beneath an arch",
+      "span": 3
+    },
+    {
+      "src": "/gallery/alley-twirl.webp",
+      "alt": "A garden twirl",
+      "span": 3
+    },
+    {
+      "src": "/gallery/alley-monochrome.webp",
+      "alt": "A quiet monochrome moment",
+      "span": 3
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111020">
+  <meta name="description" content="Amelia and Julian’s wedding website. Find celebration details, meet the wedding party, and RSVP.">
+  <title>Amelia &amp; Julian — Forever, Always</title><link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=demo1"><link rel="icon" type="image/svg+xml" href="./favicon.svg?v=demo1"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=demo1">
+  <link rel="stylesheet" href="./style.css?v=salon3">
+  <link rel="stylesheet" href="./invitation.css?v=3">
+  <link rel="preload" as="image" href="./invitation/envelope-states.webp">
+  <script src="./demo-data.js" defer></script>
+  <script src="./invitation.js?v=3" defer></script>
+  <script src="./garden.js?v=salon3" defer></script>
+  <script src="./wedding.js?v=newspaper3" defer></script>
+</head>
+<body>
+  <section class="invitation-opening" id="invitation-opening" role="dialog" aria-modal="true" aria-labelledby="opening-title" hidden>
+    <div class="opening-butterflies" aria-hidden="true">
+      <img class="opening-butterfly blue-one" src="./garden-butterfly-blue.webp" alt="">
+      <img class="opening-butterfly cream-one" src="./garden-butterfly-cream.webp" alt="">
+      <img class="opening-butterfly cream-two" src="./garden-butterfly-cream.webp" alt="">
+      <img class="opening-butterfly blue-two" src="./garden-butterfly-blue.webp" alt="">
+    </div>
+    <div class="opening-content">
+      <div class="opening-words">
+        <p class="opening-kicker">Vow &amp; Velvet · The Enchanted demo</p>
+        <h1 id="opening-title">You're invited</h1>
+        <p class="opening-names">Amelia <i>&amp;</i> Julian</p>
+        <p class="opening-date" id="opening-date">October 16, 2027</p>
+      </div>
+      <button class="opening-button" type="button" id="open-envelope" aria-label="Open Amelia and Julian’s wedding invitation">
+        <span class="envelope-scene" aria-hidden="true">
+          <span class="envelope-state envelope-open-state"></span>
+          <span class="letter-channel"><span class="envelope-letter"><img src="./invitation/newspaper.webp" alt="" width="1414" height="2000"></span></span>
+          <span class="envelope-state envelope-pocket"></span>
+          <span class="envelope-state envelope-closed"></span>
+          <span class="envelope-state envelope-hinged-flap"></span>
+        </span>
+        <span class="opening-button-label">Open our invitation <span aria-hidden="true">↓</span></span>
+      </button>
+    </div>
+  </section>
+  <div id="site-shell">
+  <a href="#story" class="skip">Skip to wedding details</a>
+  <header class="site-header wedding-nav" id="wedding-nav" hidden>
+    <a class="monogram" href="#welcome" aria-label="Amelia and Julian, start">A <i>&amp;</i> J</a>
+    <nav class="wedding-links" id="wedding-links" aria-label="Wedding chapters">
+      <a href="#welcome">Start</a>
+      <a href="#story">Our Story</a>
+      <a href="#celebration">The Day</a>
+      <a href="#party">Wedding Party</a>
+      <a href="#travel">Travel &amp; FAQs</a>
+      <a id="nav-registry" href="./registry/" >Sample Registry</a>
+      <a href="#rsvp">Find My Invitation</a>
+    </nav>
+    <div class="wedding-nav-actions">
+      <button type="button" class="music-toggle" id="music-toggle" aria-pressed="false" aria-label="Play music" title="Play music" hidden><span class="music-note" aria-hidden="true">♫</span><span id="music-toggle-label" class="visually-hidden">Music off</span></button>
+      <button type="button" class="menu-button" id="wedding-menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="wedding-links"><span aria-hidden="true">☰</span></button>
+    </div>
+  </header>
+  <main>
+    <section id="welcome" class="hero kiss-opening" aria-labelledby="couple">
+      <div class="fireflies" aria-hidden="true"></div><div class="butterflies" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Together with their families</p>
+        <h1 id="couple">Amelia <span>&amp;</span> Julian</h1>
+        <div class="divider" aria-hidden="true">✦</div>
+        <p class="tagline">Forever, always, and a little bit after that.</p>
+        <p id="hero-date" class="hero-date" hidden></p>
+        <a class="button" href="#story">Begin the story</a>
+      </div>
+      <div class="hero-photo-layer">
+        <img id="hero-photo" src="./gallery/hero-kiss.webp" alt="Amelia and Julian sharing a black-and-white kiss" fetchpriority="high">
+      </div>
+    </section>
+    <section id="story" class="chapter">
+      <p class="eyebrow">Chapter One</p><h2 data-field="storyNote">Our Time Together</h2>
+      <p class="lede">We’re getting married, and we can’t wait to celebrate with you.</p>
+      <p class="story-copy" data-field="story" hidden></p>
+      <div class="museum-heading" id="museum-heading" hidden>
+        <div class="divider" aria-hidden="true">✦</div>
+        <h3>Our Gallery</h3>
+      </div>
+      <div id="gallery" class="gallery museum-gallery" hidden aria-label="Amelia and Julian’s photo gallery"></div>
+      <dialog id="photo-viewer" class="photo-viewer" aria-label="Full-size photograph">
+        <div class="viewer-toolbar">
+          <span id="photo-count" aria-live="polite"></span>
+          <button type="button" id="photo-close" aria-label="Close photograph" autofocus>✕</button>
+        </div>
+        <div class="viewer-stage">
+          <button type="button" class="viewer-arrow" id="photo-prev" aria-label="Previous photograph">‹</button>
+          <img id="photo-full" alt="">
+          <button type="button" class="viewer-arrow" id="photo-next" aria-label="Next photograph">›</button>
+        </div>
+        <p id="photo-description"></p>
+      </dialog>
+      <a class="chapter-link" href="#celebration">Next chapter · The Wedding Day</a>
+    </section>
+    <section id="celebration" class="chapter">
+      <p class="eyebrow">Chapter Two</p><h2>The Wedding Day</h2>
+      <p class="lede" data-field="dateLabel">Wedding date and venue details coming soon.</p>
+      <div id="countdown" class="wedding-countdown" hidden>
+        <p class="clock-kicker">Until forever begins</p>
+        <div class="countdown-dial" role="group" aria-label="Wedding countdown">
+            <div class="countdown-ring" aria-hidden="true"></div>
+            <img class="countdown-butterfly" src="./garden-butterfly-blue.webp" alt="" aria-hidden="true" width="420" height="420" loading="lazy">
+            <div class="countdown-reading">
+              <span id="countdown-days" class="countdown-days">—</span>
+              <span class="countdown-label" id="countdown-label">Days to go</span>
+              <div class="countdown-units">
+                <span><b id="countdown-hours">—</b><small>HRS</small></span><span class="clock-colon">:</span>
+                <span><b id="countdown-minutes">—</b><small>MIN</small></span><span class="clock-colon">:</span>
+                <span><b id="countdown-seconds">—</b><small>SEC</small></span>
+              </div>
+           </div>
+        </div>
+        <p class="clock-date" id="countdown-date"></p>
+      </div>
+      <div class="cards">
+        <article><h3>Venue &amp; Directions</h3><p data-field="venue">The venue and address will appear here.</p><p data-field="address"></p><a data-link="directions" target="_blank" rel="noopener noreferrer" hidden>Get directions</a><div class="venue-map" id="venue-map" hidden><iframe id="venue-map-frame" title="Map of the wedding venue" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe></div></article>
+        <article><h3>Wedding Timeline</h3><p id="schedule-note">Ceremony and reception times will be shared here.</p><ol id="schedule" hidden></ol></article>
+        <article><h3>Dress Code</h3><p data-field="dressCode">Attire and color guidance coming soon.</p><div id="palette" class="palette" hidden></div></article>
+      </div>
+      <a class="chapter-link" href="#party">Next chapter · The Wedding Party</a>
+    </section>
+    <section id="party" class="chapter">
+      <p class="eyebrow">Chapter Three</p><h2>The Wedding Party</h2>
+      <p class="lede">The people standing beside us on our wedding day.</p>
+      <div class="party-board" id="party-board"></div>
+      <a class="chapter-link" href="#travel">Next chapter · Travel &amp; FAQs</a>
+    </section>
+    <section id="travel" class="chapter">
+      <p class="eyebrow">Chapter Four</p><h2>Travel &amp; FAQs</h2>
+      <div class="cards">
+        <article class="stay-card"><h3>Where to Stay</h3><p data-field="hotel">Hotel information will be shared here.</p><a data-link="hotelLink" hidden>View hotel information</a><figure class="city-photo">
+  <img src="./media/venue.webp" alt="Illustrative garden setting" loading="lazy">
+</figure></article>
+        <article><h3>Things to Do Nearby</h3><p data-field="nearby">Local recommendations will be added here.</p><a data-link="nearbyLink" hidden>Explore the area</a></article>
+      </div>
+      <div class="faq">
+        <details><summary>How do I RSVP?</summary><p data-field="rsvpFaq">When RSVPs open, you can respond in the final chapter using the same link printed on the invitations.</p></details>
+        <details><summary>Where can I find ceremony and reception times?</summary><p>The Wedding Day chapter will list the ceremony and reception times.</p></details>
+      </div>
+      <a class="chapter-link" href="#rsvp">Final chapter · RSVP</a>
+    </section>
+    <section id="rsvp" class="chapter rsvp">
+      <h2 class="visually-hidden">Your invitation &amp; RSVP</h2>
+      <div class="newspaper" id="rsvp-newspaper">
+        <div class="newspaper-front" id="newspaper-front">
+          <img class="newspaper-artwork" src="./invitation/newspaper.webp" width="1414" height="2000" loading="lazy" alt="The Moonlit Herald: Amelia and Julian invite you to celebrate on October 16, 2027. Fictional sample wedding.">
+          <form id="lookup" class="newspaper-lookup">
+            <label class="visually-hidden" for="guest-name">Your full name</label>
+            <input id="guest-name" name="name" autocomplete="name" placeholder="Your full name" required maxlength="120" aria-describedby="rsvp-status">
+            <button type="submit"><span>Turn page <span aria-hidden="true">→</span></span><small>(Find my invitation)</small></button>
+          </form>
+        </div>
+        <div class="newspaper-back" id="newspaper-back" hidden>
+          <div class="newspaper-masthead"><span>The Moonlit Herald</span><span>Special Edition</span></div>
+          <h3 id="rsvp-reply-title" tabindex="-1">Your Reply</h3>
+          <div class="newspaper-rule" aria-hidden="true"></div>
+          <p class="newspaper-subtitle">Amelia &amp; Julian · October 16, 2027</p>
+          <p id="rsvp-back-status" class="newspaper-status" role="status"></p>
+          <form id="reply" class="rsvp-form" hidden>
+            <div id="household"></div>
+            <button class="button" type="submit">Send RSVP</button>
+          </form>
+          <div id="rsvp-confirmation" class="newspaper-confirmation" hidden>
+            <h4>Thank you for your reply!</h4>
+            <p>Amelia &amp; Julian appreciate your response.</p>
+            <a id="rsvp-calendar" class="button" download="Amelia-and-Julian-DEMO-Wedding.ics" hidden>Add to Calendar</a>
+          </div>
+          <button type="button" id="rsvp-reset" class="newspaper-back-link">← Back to the front page</button>
+        </div>
+      </div>
+      <div class="demo-rsvp-guide"><strong>Try this RSVP demo</strong><p>Emma Rose (already responded) or Penelope Miles (awaiting reply). All changes are local.</p><button type="button" id="fill-returning">Use Emma Rose</button> <button type="button" id="fill-pending">Use Penelope Miles</button> <a href="./admin/">Preview admin dashboard</a></div>
+      <p class="rsvp-custom-message" id="rsvp-custom-message" hidden></p>
+      <p id="rsvp-status" role="status"></p>
+      <dialog id="not-found"><h3>Let’s find your invitation</h3><p>Try Emma Rose or Penelope Miles.</p><p id="contact-links"></p><button class="button" id="close-dialog">Close</button></dialog>
+    </section>
+  <div id="music-player" hidden><label>Optional wedding soundtrack <audio controls preload="none"></audio></label></div></main>
+  <footer class="wedding-footer">
+    <a class="monogram" href="#welcome" aria-label="Amelia and Julian, return to the beginning">A <i>&amp;</i> J</a>
+    <p>Forever, always, and a little bit after that.</p>
+    <button class="reseal-invitation" type="button" data-reseal>Reseal our invitation ↺</button>
+    <a class="chapter-link" href="./admin/">Preview administration</a><p class="subtle">Fictional wedding · portfolio preview</p>
+  </footer>
+  </div>
+</body>
+</html>

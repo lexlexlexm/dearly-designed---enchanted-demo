@@ -1,0 +1,86 @@
+{
+  "date": "2027-10-16T16:00:00-04:00",
+  "dateLabel": "October 16, 2027 \u00b7 4:00 PM\u201310:00 PM",
+  "venue": "The Moonlit Conservatory (fictional venue)",
+  "address": "Hudson Valley, New York \u00b7 illustrative location",
+  "ameliaPhone": "",
+  "julianPhone": "",
+  "hero": "/gallery/hero-kiss.webp",
+  "music": "",
+  "story": "Amelia and Julian met at a little bookshop on a rainy afternoon. They talked about their favorite films and discovered a shared love of antique bookstores, garden walks and quiet evenings at home.\n\nTheir first date was a cozy caf\u00e9 visit that turned into hours of conversation. Over the years, they have collected little memories: spontaneous weekend trips, cooking together, and watching the stars from the garden.\n\nJulian proposed beneath the twinkling lights of a conservatory at dusk. Now they look forward to celebrating their next chapter surrounded by the people they love.",
+  "storyNote": "Our Time Together",
+  "hotel": "The Willow House Inn \u00b7 fictional accommodation. A sample room block is available for the wedding weekend. In a real website, this would include reservation instructions and a booking link.",
+  "nearby": "Explore historic gardens, scenic trails, independent bookshops and caf\u00e9s in the Hudson Valley. These suggestions are illustrative for the portfolio demo.",
+  "timeline": "4:00 PM \u00b7 Ceremony\n4:30 PM \u00b7 Garden cocktail hour\n5:30 PM \u00b7 Dinner and toasts\n7:00 PM \u00b7 Dancing under the lights\n10:00 PM \u00b7 Farewell",
+  "faq": "Are children welcome? | Children listed on household invitations are welcome.\nCan I bring a plus one? | Please refer to the guests listed on your invitation.\nWhat if I have dietary requirements? | Please include them on your RSVP.\nIs the event indoors? | The celebration takes place in the conservatory and gardens, weather permitting.\nDo we need to unplug? | Please enjoy the ceremony without phones.",
+  "gallery": [
+    "/gallery/riverside-laughter.webp",
+    "/gallery/original-portrait.webp",
+    "/gallery/walking-together.webp",
+    "/gallery/fountain-color.webp",
+    "/gallery/outdoor-dip.webp",
+    "/gallery/fountain-monochrome.webp",
+    "/gallery/library-books.webp",
+    "/gallery/library-embrace.webp",
+    "/gallery/library-embrace-monochrome.webp",
+    "/gallery/reading-together.webp",
+    "/gallery/library-twirl.webp",
+    "/gallery/hero-kiss.webp",
+    "/gallery/library-twirl-monochrome.webp",
+    "/gallery/library-browsing.webp",
+    "/gallery/alley-dance.webp",
+    "/gallery/alley-twirl.webp",
+    "/gallery/alley-monochrome.webp"
+  ],
+  "party": [
+    {
+      "role": "Maid of Honor",
+      "name": "Lena Brooks",
+      "bio": "Amelia\u2019s lifelong friend and favorite partner for impromptu adventures.",
+      "photo": "/media/party-1.webp"
+    },
+    {
+      "role": "Best Man",
+      "name": "Theo Bennett",
+      "bio": "Julian\u2019s childhood friend, always ready with a story and a laugh.",
+      "photo": "/media/party-2.webp"
+    },
+    {
+      "role": "Matron of Honor",
+      "name": "Mara Reed",
+      "bio": "Amelia\u2019s older sister and trusted confidante through every season.",
+      "photo": "/media/party-3.webp"
+    },
+    {
+      "role": "Groomsman",
+      "name": "Elliot Wells",
+      "bio": "Julian\u2019s college friend and fellow film enthusiast.",
+      "photo": "/media/party-4.webp"
+    },
+    {
+      "role": "Ring Grandma",
+      "name": "Vivienne Hart",
+      "bio": "A grandmother whose kindness makes every gathering feel like home.",
+      "photo": "/media/party-5.webp"
+    },
+    {
+      "role": "Flower Grandma",
+      "name": "Rosemary Vale",
+      "bio": "Known for her beautiful garden, warm hugs and wonderful stories.",
+      "photo": "/media/party-6.webp"
+    },
+    {
+      "role": "Officiant",
+      "name": "Adrian Cole",
+      "bio": "A dear friend of the couple who will lead their ceremony with warmth and joy.",
+      "photo": "/media/party-7.webp"
+    }
+  ],
+  "registry": "",
+  "dressCode": "Formal garden attire. Jewel tones, muted florals, gold and periwinkle are warmly encouraged. Please reserve white and ivory for the bride. Choose comfortable shoes for the gardens.",
+  "tagline": "Forever, always, and a little bit after that.",
+  "hotelLink": "",
+  "rsvpMessage": "Portfolio preview: try Emma Rose (returning guest) or Penelope Miles (awaiting reply). All responses stay on your device.",
+  "rsvpFaq": "Find your invitation using an example guest name. Try Emma Rose or Penelope Miles; your replies stay on this device.",
+  "nearbyLink": ""
+}

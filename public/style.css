@@ -1,0 +1,510 @@
+:root {
+  color-scheme: dark;
+  --ink: #f6edf1;
+  --muted: #d1c3d6;
+  --gold: #e8c99b;
+  --line: #e8c99b40;
+  --night: #111020;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { margin: 0; background: var(--night); color: var(--ink); font: 1rem/1.65 var(--sans); }
+a { color: var(--gold); text-underline-offset: .3em; }
+a:hover { color: #fff5de; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid #ffe1aa; outline-offset: .4rem; }
+.skip { position: fixed; left: 1rem; top: -5rem; z-index: 8; padding: .6rem 1rem; background: var(--night); }
+.skip:focus { top: .5rem; }
+.site-header { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; align-items: center; min-height: 4.3rem; padding: .55rem clamp(1.1rem,5vw,5rem); background: #100e1de8; border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
+.monogram { color: var(--ink); font: 1.4rem var(--serif); text-decoration: none; letter-spacing: .1em; white-space: nowrap; }
+.monogram i { color: var(--gold); }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(.8rem,2.1vw,2rem); }
+nav a, .menu-button { color: var(--ink); text-decoration: none; font-size: .9rem; }
+.nav-rsvp { border: 1px solid var(--line); padding: .35rem 1rem; color: var(--gold); }
+.menu-button { display: none; background: transparent; border: 1px solid var(--line); padding: .4rem .85rem; cursor: pointer; }
+.hero { min-height: 100svh; position: relative; isolation: isolate; display: grid; align-items: end; justify-items: center; padding: 6rem 1rem clamp(3rem,10vh,7rem); text-align: center; overflow: hidden; background: linear-gradient(180deg,#100d1c16 10%,#110e2360 52%,#111020 100%),var(--hero-image,url('garden.webp')) center 46%/cover no-repeat, radial-gradient(ellipse at 50% 34%,#a99cbd 0 6%,#544470 10%,#211c36 30%,#111020 69%); }
+.hero-copy { z-index: 1; text-shadow: 0 2px 28px #100a21; animation: reveal 1.1s ease-out both; }
+.eyebrow { font-size: .875rem; font-weight: 600; letter-spacing: .23em; text-transform: uppercase; color: var(--gold); }
+h1, h2, h3, .tagline { font-family: var(--serif); font-weight: 400; }
+h1 { font-size: clamp(3.1rem,10vw,9rem); line-height: 1; margin: .3em 0 .12em; letter-spacing: -.055em; }
+h1 span { color: var(--gold); font-size: .66em; font-style: italic; }
+.divider { display: flex; align-items: center; justify-content: center; gap: .9rem; margin: 1.2rem auto .6rem; color: var(--gold); }
+.divider::before,.divider::after { content: ''; width: min(18vw,6rem); height: 1px; background: var(--gold); opacity: .55; }
+.tagline { font-size: clamp(1.3rem,3vw,2.25rem); margin: .1em 0 .95em; font-style: italic; }
+.button { display: inline-block; background: #221a2be0; border: 1px solid #d9b582; color: #ffedcf; padding: .75rem 1.55rem; text-decoration: none; font-weight: 600; }
+.button:hover { background: #463449; }
+.fireflies { position: absolute; inset: 0; pointer-events: none; }
+.firefly { position: absolute; left: var(--x); top: var(--y); width: 3px; height: 3px; background: #ffe2a2; border-radius: 100%; box-shadow: 0 0 9px 2px #ffc37895; animation: twinkle var(--period) var(--delay) ease-in-out infinite alternate; }
+.chapter { text-align: center; padding: clamp(4.4rem,9vw,8rem) 1.15rem; border-top: 1px solid var(--line); background: radial-gradient(ellipse at top,#1c1830 0%,var(--night) 75%); }
+.chapter:nth-of-type(odd) { background: radial-gradient(ellipse at center top,#252039 0%,#151222 80%); }
+h2 { font-size: clamp(2.6rem,6vw,5rem); line-height: 1.03; letter-spacing: -.04em; margin: .25em auto .35em; }
+h3 { font-size: clamp(1.1rem,2vw,1.55rem); line-height: 1.2; margin: 0; color: #f0d4a9; }
+p { margin: .7rem auto; }
+.lede { max-width: 42rem; color: var(--muted); font-size: 1.1rem; }
+.cards { display: flex; flex-wrap: wrap; gap: 1rem; max-width: 62rem; margin: 2.4rem auto 0; }
+.cards article { flex: 1 1 15rem; border: 1px solid var(--line); padding: 1.5rem; background: #12101e70; }
+.cards p, details p { color: var(--muted); }
+.chapter-link { display: table; margin: 2.6rem auto 0; font-size: .94rem; }
+.party-board { max-width: 43rem; margin: 2.4rem auto 0; border-block: 1px solid var(--line); }
+.party-row { display: grid; grid-template-columns: minmax(0,1fr) 2.3rem minmax(0,1fr); align-items: center; min-height: 6rem; padding: 1rem .3rem; }
+.party-row + .party-row { border-top: 1px solid var(--line); }
+.party-row span { color: var(--gold); }
+.party-row p { margin: 0 0 .25rem; font-size: 1.12rem; }
+.faq { text-align: left; max-width: 42rem; margin: 2rem auto 0; }
+details { padding: .85rem .25rem; border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; }
+footer { text-align: center; padding: 3rem 1rem; border-top: 1px solid var(--line); }
+footer .chapter-link { margin-top: 1rem; }
+.countdown { color: var(--gold); font: 1.4rem var(--serif); }
+.gallery { margin: 2rem auto; max-width: 62rem; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 15rem),1fr)); gap: 1rem; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4/5; }
+.palette { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; }
+.swatch { display: inline-flex; align-items: center; gap: .3rem; }
+.swatch::before { content: ''; width: 1rem; height: 1rem; border-radius: 50%; border: 1px solid #fff8; background: var(--swatch); }
+#schedule { text-align: left; padding-left: 1.5rem; }
+@keyframes twinkle { from { opacity: .12; transform: translateY(2px); } to { opacity: .9; transform: translateY(-5px); } }
+@keyframes reveal { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 730px) {
+  .menu-button { display: block; }
+  nav { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; align-items: stretch; gap: 0; padding: .6rem 1.1rem 1.1rem; background: var(--night); border-bottom: 1px solid var(--line); }
+  nav.open { display: flex; }
+  nav a { padding: .65rem .4rem; }
+  .nav-rsvp { border: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; } .firefly { opacity: .5; } }
+#invitation-code { max-width: 22rem; margin: 1.2rem auto; }
+#invitation-code canvas { display: block; width: min(100%,15rem); height: auto; margin: 1rem auto; }
+.site-header{position:absolute;background:transparent;border:0;backdrop-filter:none;justify-content:center}.footer-nav{position:static;display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin:0 auto 2rem;flex-direction:row;background:none}.story-copy{max-width:46rem;white-space:pre-line;text-align:left;font:1.15rem/1.9 Georgia,serif;margin:2rem auto}.party-board{max-width:64rem}.party-row{align-items:start;gap:1rem;padding:3rem 0}.party-row article{min-width:0}.party-row .biography,.officiant .biography{font-size:1rem;line-height:1.8;text-align:left;color:var(--muted);margin-top:1.2rem}.party-row img,.officiant img{width:100%;max-width:15rem;aspect-ratio:4/5;object-fit:cover;border-radius:50% 50% 0 0;margin-bottom:1.5rem}.officiant{max-width:30rem;margin:2rem auto 3rem}.party-row .eyebrow{font-size:.8rem;margin-bottom:.7rem}p[data-field="hotel"],p[data-field="nearby"]{white-space:pre-line}.butterflies{position:absolute;inset:0;pointer-events:none}.butterfly{position:absolute;left:calc(12% + var(--i)*24%);top:calc(22% + var(--i)*11%);display:flex;filter:drop-shadow(0 0 12px #aaa6f1);animation:float 8s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-1.4s)}.butterfly b{width:18px;height:25px;background:linear-gradient(45deg,#b3acd8aa,#ddd5efdd);border:1px solid #b6a4dc;border-radius:80% 20% 65% 30%;transform-origin:right center;animation:wing 2s ease-in-out infinite alternate}.butterfly b+b{transform:scaleX(-1);transform-origin:left center;animation-name:wing-right}@keyframes float{to{translate:15px -28px;rotate:12deg}}@keyframes wing{to{transform:scaleX(.3)}}@keyframes wing-right{to{transform:scaleX(-.3)}}
+label{display:block;text-align:left;margin:1rem 0}input,textarea,select{display:block;width:100%;font:inherit;color:var(--ink);background:#171426;border:1px solid #8b789b;padding:.75rem;margin-top:.4rem;border-radius:3px}textarea{resize:vertical}button{font:inherit;cursor:pointer;padding:.65rem 1rem;background:#2e2440;color:var(--ink);border:1px solid var(--gold);border-radius:3px}button:disabled{opacity:.6;cursor:wait}.rsvp-form{max-width:28rem;margin:2rem auto}dialog{max-width:30rem;background:#21192f;color:var(--ink);border:1px solid var(--gold);padding:2rem}dialog::backdrop{background:#0009}.admin{max-width:70rem;margin:auto;padding:3rem 1.2rem}.admin h1{font-size:3rem;margin-top:2rem}.admin h2{font-size:2.1rem}.admin section{border:1px solid var(--line);padding:clamp(1rem,4vw,2rem);margin:2rem 0}.admin button{margin:.5rem .5rem .5rem 0}.admin table{width:100%;border-collapse:collapse;text-align:left;font-size:.9rem}.admin td,.admin th{padding:.6rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.admin .message{position:sticky;bottom:1rem;z-index:2;background:#322742;border:1px solid var(--gold);padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere}.admin .toolbar{display:flex;gap:1rem}#music-player{max-width:28rem;margin:2rem auto;padding:1rem}#music-player audio{width:100%}
+@media(max-width:540px){.party-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}.party-row>span{display:none}.party-row .biography{font-size:.94rem}.footer-nav a{padding:.25rem}.admin table{display:block;overflow-x:auto}.tagline{max-width:20rem;margin-left:auto;margin-right:auto}}
+
+.butterfly b{width:22px;height:30px;border-radius:80% 15% 65% 30%;animation-duration:3.2s;animation-delay:calc(var(--i)*-.7s)}@keyframes wing{to{transform:scaleX(.6)}}@keyframes wing-right{to{transform:scaleX(-.6)}}
+
+.rsvp-form fieldset{border:1px solid var(--line);padding:1rem;margin:1rem 0;text-align:left}.rsvp-form legend{font:1.2rem var(--serif);color:var(--gold)}#rsvp-reset{display:block;margin:1rem auto}.admin [hidden], [hidden]{display:none!important}.admin .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}.admin input[type=file]{padding:.5rem}.admin .qr-img{width:240px;max-width:100%;height:auto}.admin .scroll-table{overflow-x:auto}.admin .subtle{color:var(--muted)}.admin textarea{min-height:5rem}.admin .toolbar{flex-wrap:wrap}.admin #message:empty{display:none}
+
+/* Enchanted garden — warm fairy lights, periwinkle butterflies and quiet sparkles. */
+.hero .fireflies, .hero .butterflies {
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero .hero-copy { position: relative; z-index: 2; }
+.garden-canopy { position: absolute; inset: 0; pointer-events: none; }
+.garden-wire {
+  position: absolute;
+  top: -12%;
+  width: 56%;
+  height: 23%;
+  border-bottom: 1px solid rgba(220, 187, 127, .30);
+  border-radius: 0 0 50% 50%;
+}
+.garden-wire:first-child { left: -6%; transform: rotate(8deg); transform-origin: left bottom; }
+.garden-wire:nth-child(2) { right: -6%; transform: rotate(-8deg); transform-origin: right bottom; }
+.garden-light {
+  position: absolute;
+  left: var(--x); top: var(--y);
+  width: var(--size); height: var(--size);
+  border-radius: 50%;
+  background: #fff8da;
+  box-shadow: 0 0 5px 2px #fce3a9c2, 0 0 16px 5px #e9b26455;
+  opacity: .75;
+  transform: translate(-50%,-50%);
+  animation: garden-light-glow var(--time) var(--delay) ease-in-out infinite;
+}
+.garden-light::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fce9b94a, transparent 70%);
+  pointer-events: none;
+}
+.garden-light.canopy-bulb {
+  width: clamp(3px, .36vw, 5px);
+  height: clamp(4px, .45vw, 7px);
+  background: #fff4cb;
+  box-shadow: 0 0 5px 2px #ffe1a9ae, 0 0 18px 6px #f6b04e44;
+}
+.garden-light.garden-star {
+  width: 1px; height: 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 7px 1px #f6d79388;
+  background: linear-gradient(transparent,#fff1ca,transparent);
+}
+.garden-light.garden-star::after {
+  inset: 4px -4px;
+  border-radius: 50%;
+  background: linear-gradient(90deg,transparent,#fff1ca,transparent);
+}
+@keyframes garden-light-glow {
+  0%, 100% { opacity: .23; transform: translate(-50%,-50%) scale(.80); }
+  40% { opacity: .95; transform: translate(-50%,-50%) scale(1.12); }
+  70% { opacity: .52; transform: translate(-50%,-50%) scale(.93); }
+}
+
+
+/* Continuous warm light overlay spans the viewport as guests scroll.
+   Noninteractive and kept below the accessible site header. */
+.garden-scroll-lights {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 4;
+  pointer-events: none;
+}
+.garden-scroll-lights .garden-light {
+  opacity: .35;
+  background: #ffedbb;
+  box-shadow: 0 0 7px 1.5px #f5cb82a6, 0 0 16px 3px #f6bb623b;
+  animation-name: garden-scroll-glow;
+}
+.garden-scroll-lights .garden-light.garden-bokeh {
+  background: radial-gradient(circle, #fff0cc85 0%, #f5bd5e44 35%, transparent 75%);
+  box-shadow: 0 0 13px 2px #efc28136;
+}
+@keyframes garden-scroll-glow {
+  0%, 100% { opacity: calc(var(--brightness) * .20); transform: translate(-50%,calc(-50% + 3px)) scale(.72); }
+  36% { opacity: var(--brightness); transform: translate(-50%,calc(-50% - 3px)) scale(1.10); }
+  68% { opacity: calc(var(--brightness) * .43); transform: translate(-50%,calc(-50% - 1px)) scale(.92); }
+}
+
+/* Realistic, still photograph-style butterfly cutouts. No wing-flap
+   illusion, illustrated butterfly, or animated sticker. */
+.hero .butterfly { display: none !important; }
+.hero .garden-real-butterfly {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: clamp(58px,var(--width),124px);
+  height: auto;
+  transform: translate(-50%,-50%) rotate(var(--rotate));
+  pointer-events: none;
+  opacity: .96;
+  filter: drop-shadow(0 3px 8px rgba(16,13,30,.45));
+  margin: 0;
+  border: none;
+  animation: none;
+}
+.hero .garden-real-butterfly.cream { opacity: .92; }
+
+#rsvp-status { position: relative; isolation: isolate; }
+.garden-celebration { position: absolute; inset: 0; pointer-events: none; }
+.garden-celebration i {
+  position: absolute; top: 45%; left: 50%;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: #fff0bf;
+  box-shadow: 0 0 8px 2px #f7cb8480;
+  animation: garden-celebrate 1.7s var(--delay) ease-out both;
+}
+@keyframes garden-celebrate {
+  0% { transform: translate(-50%,-50%) scale(.4); opacity: 0; }
+  14% { opacity: 1; }
+  60% { opacity: .85; }
+  100% { transform: translate(calc(-50% + var(--burst-x)),calc(-50% + var(--burst-y))) scale(.25); opacity: 0; }
+}
+
+@media (max-width: 730px) {
+  .garden-wire { top: -8%; height: 17%; }
+  .garden-extra { display: none !important; }
+  .garden-scroll-lights .garden-light { box-shadow: 0 0 5px 1px #f5cb82a0, 0 0 10px 2px #f6bb6238; }
+  .hero .garden-real-butterfly { width: clamp(48px,13vw,76px); }
+  .garden-light.canopy-bulb { box-shadow: 0 0 4px 1px #ffe1a9b0, 0 0 10px 3px #f6b04e44; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .garden-light { animation: none !important; opacity: .45; }
+  .garden-scroll-lights .garden-light { opacity: calc(var(--brightness) * .45); }
+  .garden-celebration { display: none; }
+}
+
+
+/* The original full-bleed opening, using the photograph's upper negative space
+   for the unchanged wording. Soft edges keep the portrait immersive on wide screens. */
+.hero {
+  --hero-image:url('./gallery/hero-kiss.webp');
+  min-height:max(100svh,720px);display:grid;grid-template-columns:1fr;
+  align-items:start;justify-items:center;padding:clamp(4.1rem,7vh,5.6rem) 1.1rem 2rem;
+  position:relative;isolation:isolate;overflow:hidden;background:#15121b;
+}
+.hero::before {
+  content:'';position:absolute;inset:-28px;z-index:-2;
+  background:var(--hero-image) center 45%/cover no-repeat;
+  filter:blur(26px) brightness(.48);pointer-events:none;
+}
+.hero-photo-layer {position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;}
+.hero-photo-layer img {width:100%;height:100%;display:block;object-fit:cover;object-position:50% 46%;}
+.hero-photo-layer::after {
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,#100c1b65 0%,#100c1b30 23%,transparent 47%,transparent 74%,#111020 100%);
+}
+.kiss-opening .hero-photo-layer img {
+  width:min(100%,103svh);min-width:min(100%,650px);
+  margin:0 auto;height:100%;object-fit:cover;object-position:50% 0%;
+  mask-image:linear-gradient(90deg,transparent,black 15%,black 85%,transparent);
+  filter:brightness(1.23) contrast(1.02);
+}
+.hero .hero-copy {position:relative;z-index:2;width:min(100%,62rem);padding:0;text-shadow:0 2px 22px #0d0915;}
+.hero .eyebrow {margin:0 0 .2rem}
+.hero h1 {font-size:clamp(3.3rem,7.3vw,7rem);margin:.12em 0 .05em;line-height:1.03;}
+.hero .divider {margin:.35rem auto .2rem;}
+.hero .tagline {font-size:clamp(1.15rem,2.3vw,1.9rem);max-width:100%;margin:.15em auto .3em;line-height:1.25;}
+.hero .hero-date {font-size:clamp(.85rem,1.3vw,1.06rem);margin:.6rem auto .5rem;}
+.hero .button {padding:.65rem 1.55rem;}
+.hero .garden-real-butterfly {width:clamp(44px,var(--width),100px)}
+/* Realistic butterfly photography, with still wings and a very gentle drift. */
+.chapter {position:relative;isolation:isolate;overflow:hidden;}
+.chapter-wings {position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.chapter > :not(.chapter-wings):not(dialog) {position:relative;z-index:1;}
+.chapter-wings .garden-real-butterfly {
+  position:absolute;left:var(--x);top:var(--y);width:clamp(36px,var(--width),85px);
+  height:auto;transform:translate(-50%,-50%) rotate(var(--rotate));
+  pointer-events:none;opacity:.85;filter:drop-shadow(0 3px 7px #09071177);
+}
+.hero .garden-real-butterfly.garden-drift,.chapter-wings .garden-drift {
+  animation:butterfly-gentle 9s ease-in-out infinite alternate;
+}
+@keyframes butterfly-gentle {
+  from {transform:translate(-50%,-50%) rotate(var(--rotate));}
+  to {transform:translate(calc(-50% + 7px),calc(-50% - 12px)) rotate(calc(var(--rotate) + 5deg));}
+}
+/* The photographs fill their frames. A quiet collection of slender antique
+   mouldings mixes fine beading, darker patina, gentle oval and pointed shapes. */
+.museum-heading {margin:3.5rem auto 1.5rem;}
+.museum-heading h3 {font-size:clamp(2.5rem,5vw,4.3rem);letter-spacing:-.035em;}
+.gallery.museum-gallery {
+  width:100%;max-width:72rem;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  grid-auto-rows:clamp(19px,2.7vw,31px);grid-auto-flow:dense;
+  align-items:stretch;gap:clamp(6px,.8vw,12px);margin:1.8rem auto 2rem;padding:0;
+}
+.museum-gallery .museum-frame {
+  grid-column:span var(--tile-w);grid-row:span var(--tile-h);
+  width:100%;height:100%;min-width:0;min-height:0;position:relative;
+  display:block;padding:0;border:0;border-radius:0;background:transparent;
+  box-shadow:none;isolation:isolate;cursor:zoom-in;
+  transition:transform .25s ease,filter .25s ease;
+  --rail:clamp(5px,.7vw,10px);
+  --gilding:linear-gradient(135deg,#997344,#dec595 16%,#856137 35%,#ba955c 54%,#e2c99c 72%,#8e653b 100%);
+}
+.museum-gallery.salon-complete .museum-frame {
+  grid-column:var(--tile-col)/span var(--tile-w);
+  grid-row:var(--tile-row)/span var(--tile-h);
+}
+.museum-frame::before,.party-frame::before {
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:var(--gilding);
+  box-shadow:0 4px 9px #08060caa,inset 0 0 0 1px #f2d4a4af,inset 0 0 0 3px #5d412d90,
+    inset 0 0 0 4px #cfaa727a;
+}
+.museum-mat {
+  position:absolute;inset:var(--rail);overflow:hidden;display:block;
+  z-index:1;background:#15111a;
+  box-shadow:0 0 0 1px #332514,0 0 0 2px #dec28a85;
+}
+.museum-gallery .museum-frame img,.party-frame .museum-mat img {
+  display:block;width:100%;height:100%;max-width:none;aspect-ratio:auto;
+  object-fit:cover;object-position:var(--tile-focal,50% 36%);
+  margin:0;padding:0;border:0;border-radius:0;
+}
+/* A few floral frames retain a touch of the real carved artwork, but the
+   ornament is compressed to a slim rim instead of covering the picture. */
+.museum-frame.antique-rose {--rail:clamp(8px,1vw,14px);}
+.museum-frame.antique-rose::after {
+  content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
+  border:var(--rail) solid transparent;border-image:url('./frames/rose.webp') 134 128 134 128 stretch;
+  filter:drop-shadow(0 1px 1px #28170d8c);
+}
+.museum-frame.antique-landscape {--rail:clamp(7px,.88vw,12px);}
+.museum-frame.antique-landscape::after {
+  content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
+  border:var(--rail) solid transparent;border-image:url('./frames/landscape.webp') 112 120 112 120 stretch;
+}
+.museum-frame.antique-regency {--rail:clamp(5px,.65vw,9px);--gilding:linear-gradient(135deg,#a28253,#d1b582 23%,#745333 48%,#c1a16b 75%,#6d4d30);}
+.antique-oval::before,.antique-oval .museum-mat {border-radius:50%;}
+.museum-frame.antique-oval {--rail:clamp(5px,.7vw,10px);}
+.museum-frame.antique-oval::before {box-shadow:0 5px 11px #07050c99,inset 0 0 0 1px #d0ab70,inset 0 0 0 3px #62452b,inset 0 0 0 5px #e0bd80;}
+/* The gently pointed arch is shared by the portrait frames and party.
+   A narrow gold rim runs around the entire shape, with no large carving. */
+.antique-gothic {
+  --arch:polygon(50% 0%,54% 1.2%,59% 3%,65% 5.7%,71% 9.1%,77% 13.2%,83% 18.2%,88% 23.4%,92% 29%,95% 34.7%,97% 40%,99% 45%,100% 50%,100% 100%,0% 100%,0% 50%,1% 45%,3% 40%,5% 34.7%,8% 29%,12% 23.4%,17% 18.2%,23% 13.2%,29% 9.1%,35% 5.7%,41% 3%,46% 1.2%);
+}
+.antique-gothic::before,.antique-gothic .museum-mat {clip-path:var(--arch);}
+.museum-gallery .museum-frame:hover,.museum-gallery .museum-frame:focus-visible {
+  transform:scale(1.017);filter:brightness(1.06);z-index:3;background:transparent;
+}
+.party-frame {
+  --rail:5px;--gilding:linear-gradient(130deg,#8c663a,#e0c297 30%,#ad844f 52%,#dfc198 70%,#805b36);
+  position:relative;width:min(100%,16.25rem);aspect-ratio:4/5.15;
+  margin:0 auto 1.5rem;isolation:isolate;filter:drop-shadow(0 4px 8px #09070c88);
+}
+.party-frame .museum-mat img {object-position:50% 43%;}
+/* Text links again; only the designated calls to action and actual form
+   buttons retain the gold outlined button style. */
+.chapter-link,.footer-nav a,.phone-link {
+  background:none;border:0;padding:0;color:var(--gold);
+  text-decoration:underline;text-underline-offset:.25em;font-weight:400;border-radius:0;
+}
+.chapter-link:hover,.footer-nav a:hover,.phone-link:hover {color:#fff5de;}
+.footer-nav {gap:.9rem;align-items:center;justify-content:center;border:0;padding:0;}
+.footer-nav a {display:inline-flex;padding:.2rem .35rem;}
+.phone-link {white-space:nowrap;max-width:100%;}
+#rsvp-reset {background:transparent;color:var(--gold);border:0;text-decoration:underline;text-underline-offset:.25em;}
+#contact-links {display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;}
+.venue-map {
+  margin:1.15rem auto 0;border:1px solid var(--line);overflow:hidden;
+  height:clamp(235px,27vw,305px);background:#221a2b;
+}
+.venue-map iframe {display:block;width:100%;height:100%;border:0;}
+.city-photo {margin:1.6rem auto .25rem;}
+.city-photo img {display:block;width:100%;height:auto;border:1px solid #c5a578;}
+.city-photo figcaption {font:1rem/1.5 var(--serif);color:var(--gold);margin:.6rem auto;}
+.city-photo figcaption span {display:block;font:.68rem/1.6 var(--sans);color:var(--muted);}
+.city-photo figcaption a {text-decoration:underline;color:var(--gold);}
+.museum-viewing { overflow:hidden; }
+dialog.photo-viewer {
+  width:min(94vw,90rem);
+  max-width:none;max-height:96dvh;
+  padding:clamp(.45rem,1.5vw,1.2rem);
+  background:#12101c;
+  border:1px solid #b78e53;
+  box-shadow:0 20px 80px #000d;
+  color:var(--ink);
+  margin:auto;
+}
+dialog.photo-viewer::backdrop {background:#05040aed;backdrop-filter:blur(9px)}
+.viewer-toolbar {
+  display:flex;align-items:center;justify-content:space-between;
+  color:var(--gold);font-size:.9rem;height:44px;padding:0 .3rem .5rem;
+}
+.photo-viewer button {
+  display:grid;place-items:center;
+  min-width:44px;min-height:44px;
+  padding:0;border:1px solid #cbaa71;background:#201a2c;color:#f8dfae;
+}
+#photo-close {font-size:1.3rem;}
+.viewer-stage {
+  width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;
+  align-items:center;gap:clamp(.2rem,1vw,1rem);justify-items:center;
+}
+.viewer-stage img {
+  display:block;
+  max-width:100%;width:auto;height:auto;max-height:calc(96dvh - 112px);
+  min-width:0;object-fit:contain;
+}
+.viewer-arrow {font:2.2rem/1 Georgia,serif;}
+#photo-description {text-align:center;font:1rem/1.3 var(--serif);color:var(--muted);margin:.7rem 0 .1rem;}
+
+@media(max-width:800px) {
+  .hero {min-height:max(100svh,760px);padding:4.15rem 1rem 2rem;}
+  .hero h1 {font-size:clamp(3rem,9vw,5.4rem);}
+  .hero .tagline {font-size:clamp(1.12rem,3.9vw,1.5rem);max-width:31rem;}
+  .hero .divider {margin:.35rem auto .2rem;}
+  .hero .eyebrow {font-size:.76rem;letter-spacing:.17em;}
+  .kiss-opening .hero-photo-layer {top:85px;}
+  .kiss-opening .hero-photo-layer img {width:100%;min-width:0;object-position:50% 0%;mask-image:none;}
+  .hero-photo-layer::after {background:linear-gradient(180deg,#13101a90 0%,#13101a30 15%,transparent 38%,transparent 77%,#111020 100%);}
+  .hero .garden-real-butterfly {top:48%;left:7%;width:clamp(34px,8vw,59px);}
+  .hero .garden-real-butterfly.cream {top:84%;left:93%;}
+  .chapter-wings .garden-real-butterfly {width:clamp(26px,5.8vw,46px);opacity:.72;}
+  .gallery.museum-gallery {grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(18px,5.1vw,40px);gap:7px;}
+  .museum-gallery .museum-frame,.museum-gallery.salon-complete .museum-frame {grid-column:span 2;grid-row:span 9;}
+  .museum-gallery .museum-feature,.museum-gallery.salon-complete .museum-feature {grid-column:span 4;grid-row:span 19;}
+  .museum-gallery .museum-landscape,.museum-gallery.salon-complete .museum-landscape {grid-row:span 10;}
+  .museum-heading {margin:2.7rem auto 1rem;}
+}
+@media(max-width:480px) {
+  .hero h1 {font-size:clamp(2.7rem,11vw,3.7rem);}
+  .hero .tagline {max-width:22rem;font-size:1.15rem;}
+  .hero .eyebrow {font-size:.68rem;}
+  .hero .hero-date {font-size:.83rem;}
+  .party-frame {width:100%;}
+  .chapter {padding-inline:.85rem;}
+  .chapter-wings .garden-real-butterfly {opacity:.6;}
+  .cards article {padding:1rem;}
+  .viewer-stage {grid-template-columns:36px minmax(0,1fr) 36px;gap:3px;}
+  .viewer-stage .viewer-arrow {min-width:36px;min-height:44px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .museum-gallery .museum-frame {transition:none;}
+}
+
+/* Desktop only: a complete framed portrait, not a wide crop or blurred
+   photograph. Wording sits entirely over the dark upper portion of the image.
+   All existing <=800px opening rules stay exactly as they were. */
+@media(min-width:801px) {
+  .hero.kiss-opening {
+    --portrait-h:clamp(650px,calc(100svh - 104px),1000px);
+    --portrait-w:calc(var(--portrait-h) * 1365 / 2048);
+    min-height:max(100svh,calc(var(--portrait-h) + 106px));padding:0;
+    background:radial-gradient(ellipse at 50% 30%,#292337 0%,#191524 42%,#111020 81%);
+  }
+  .hero.kiss-opening::before {background:none;filter:none;}
+  .hero.kiss-opening .hero-photo-layer {
+    inset:auto;top:68px;left:50%;transform:translateX(-50%);
+    box-sizing:content-box;width:var(--portrait-w);height:var(--portrait-h);
+    border:8px solid transparent;
+    background:linear-gradient(#17131d,#17131d) padding-box,
+      linear-gradient(132deg,#8e683e,#e0c394 22%,#785532 45%,#bc975f 64%,#e3cba0 80%,#8a623d) border-box;
+    box-shadow:0 13px 55px #08050eab,0 0 0 1px #ccb079,inset 0 0 0 1px #745133;
+  }
+  .hero.kiss-opening .hero-photo-layer img {
+    display:block;width:100%;min-width:0;height:100%;object-fit:contain;
+    object-position:center;mask-image:none;filter:brightness(1.23) contrast(1.02);
+  }
+  .hero.kiss-opening .hero-photo-layer::after {
+    background:linear-gradient(180deg,#100c1b35,transparent 40%);
+    box-shadow:inset 0 0 0 1px #ae8b51,inset 0 0 10px #0005;
+  }
+  .hero.kiss-opening .hero-copy {
+    margin-top:96px;width:calc(var(--portrait-w) - 28px);
+  }
+  .hero.kiss-opening .eyebrow {font-size:.72rem;letter-spacing:.17em;}
+  .hero.kiss-opening h1 {font-size:clamp(2.75rem,calc(var(--portrait-w) * .122),5.2rem);line-height:1;letter-spacing:-.052em;}
+  .hero.kiss-opening .tagline {font-size:clamp(1rem,calc(var(--portrait-w) * .038),1.6rem);line-height:1.18;}
+  .hero.kiss-opening .hero-date {font-size:clamp(.77rem,calc(var(--portrait-w) * .029),1rem);margin:.35rem auto .4rem;}
+  .hero.kiss-opening .button {font-size:.85rem;padding:.47rem 1.2rem;}
+  .hero.kiss-opening .divider {margin:.22rem auto .12rem;}
+}
+/* Only occasional flight paths cross an empty gap. All decorative wings
+   remain noninteractive and respect reduced motion. */
+.chapter-wings .garden-drift {animation-duration:var(--drift-time,11s);animation-delay:var(--drift-delay,0s);}
+.chapter-wings .garden-flight {
+  animation:butterfly-flight var(--flight-time,24s) var(--flight-delay,-8s) ease-in-out infinite;
+  opacity:.74;will-change:transform,opacity;
+}
+@keyframes butterfly-flight {
+  0%,14% {transform:translate(-50%,-50%) rotate(var(--rotate));opacity:0;}
+  21% {opacity:.72;}
+  40% {transform:translate(calc(-50% + var(--flight-x)),calc(-50% - 36px)) rotate(calc(var(--rotate) + 10deg));opacity:.8;}
+  62% {transform:translate(calc(-50% + var(--flight-x) * 1.7),calc(-50% + 9px)) rotate(calc(var(--rotate) - 7deg));opacity:0;}
+  63%,100% {opacity:0;transform:translate(-50%,-50%) rotate(var(--rotate));}
+}
+@media(max-width:800px) {
+  .chapter-wings .garden-real-butterfly {width:clamp(21px,calc(var(--width) * 1.8),46px);}
+  .museum-gallery .museum-frame {--rail:5px;}
+  .museum-gallery .museum-frame.antique-rose,.museum-gallery .museum-frame.antique-landscape {--rail:8px;}
+  .party-frame {--rail:4px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .chapter-wings .garden-flight {display:none;}
+}
+#schedule {
+  list-style: none;
+  padding: 0;
+  text-align: center;
+}
+
+#schedule strong {
+  display: block;
+  color: #e8c99b;
+  font-weight: 600;
+  margin-top: 1.5rem;
+}
+
+#schedule p {
+  font-weight: normal;
+  margin: 0.3rem 0 1.2rem;
+}
+.demo-rsvp-guide,.demo-credentials{max-width:42rem;margin:1.2rem auto;padding:1rem 1.2rem;background:#211b31;border:1px solid var(--line);border-radius:.2rem;color:var(--ink);text-align:center}
+.demo-rsvp-guide p,.demo-credentials p{font-size:.9rem}.demo-rsvp-guide button,.demo-credentials button{padding:.45rem .7rem;margin:.25rem;color:var(--gold);background:#171526;border:1px solid var(--line);cursor:pointer}.demo-rsvp-guide a{display:block;margin:.75rem 0 0}.demo-credentials code{color:var(--gold);overflow-wrap:anywhere}

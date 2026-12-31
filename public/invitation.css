@@ -1,0 +1,337 @@
+/* The opening and the newspaper are intentionally separate pieces of the
+   wedding experience, styled to match Amelia's midnight enchanted garden. */
+.visually-hidden {
+  position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+body.invitation-locked {overflow:hidden;}
+.invitation-opening {
+  position:fixed;inset:0;z-index:40;isolation:isolate;display:grid;place-items:center;
+  overflow:auto;overflow-x:hidden;
+  background:radial-gradient(ellipse at 50% 39%,#2c2940 0%,#1b192c 43%,#111020 78%);
+  padding:clamp(16px,4vw,44px) 18px;text-align:center;
+}
+.invitation-opening::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 12% 20%,#9c91d71d,transparent 40%),
+    radial-gradient(ellipse at 89% 70%,#d5b17a15,transparent 40%);
+}
+.invitation-locked .garden-scroll-lights {z-index:41;}
+.opening-butterflies {position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.opening-butterfly {position:absolute;display:block;width:clamp(40px,8vw,112px);height:auto;filter:drop-shadow(0 5px 12px #05041199);opacity:.91;}
+.opening-butterfly.blue-one {left:11%;top:18%;transform:rotate(-18deg);}
+.opening-butterfly.cream-one {right:12%;top:15%;transform:rotate(18deg);width:clamp(35px,6vw,92px);}
+.opening-butterfly.cream-two {left:17%;bottom:14%;transform:rotate(24deg);width:clamp(34px,5.6vw,80px);}
+.opening-butterfly.blue-two {right:9%;bottom:19%;transform:rotate(25deg);width:clamp(30px,4.5vw,69px);}
+.opening-content {position:relative;width:min(100%,650px);padding:0 8px;z-index:1;}
+.opening-words {margin-bottom:clamp(.85rem,2.7vh,1.7rem);transition:opacity .4s,transform .5s;}
+.opening-kicker {font-size:clamp(.66rem,1.6vw,.8rem);letter-spacing:.25em;text-transform:uppercase;color:#e8c99b;margin:0 0 .55rem;font-weight:600;}
+#opening-title {font:italic 400 clamp(3.4rem,8vw,6.4rem)/1.02 var(--serif);color:#f7ebee;letter-spacing:-.055em;margin:.05em 0 .22em;text-shadow:0 0 42px #d4aef82b;}
+.opening-names {font:clamp(1.5rem,3.3vw,2.55rem)/1.14 var(--serif);color:#f0e5f0;margin:0 auto .55rem;letter-spacing:.025em;}
+.opening-names i {color:#e8c99b;}
+.opening-date {font:500 clamp(.73rem,1.8vw,.91rem)/1.35 var(--sans);letter-spacing:.21em;text-transform:uppercase;color:#d5c0a4;margin:.85em 0 0;}
+.opening-button {
+  display:block;width:min(100%,510px);margin:0 auto;padding:0;color:#efd9b7;
+  border:0;border-radius:0;background:none;overflow:visible;font:inherit;
+}
+.opening-button:disabled {opacity:1;cursor:default;}
+.envelope-scene {display:block;position:relative;width:100%;aspect-ratio:968/516;isolation:isolate;--letter-top:-150%;--letter-base:7px;--letter-lift:-30px;}
+.envelope-state {
+  position:absolute;left:0;width:100%;
+  background-image:url('./invitation/envelope-states.webp');
+  background-size:117.3554% auto;background-repeat:no-repeat;
+  background-position-x:50%;pointer-events:none;
+}
+/* The two photographically rendered states occupy known rectangles on a
+   single transparent sprite. Position the open body and pocket identically. */
+.envelope-closed,.envelope-hinged-flap {inset:0;height:100%;background-position-y:1.266%;}
+.envelope-closed {z-index:5;filter:drop-shadow(0 13px 15px #05050bb0);}
+.envelope-hinged-flap {z-index:6;opacity:0;transform-origin:50% 0%;-webkit-clip-path:polygon(0 0,100% 0,98% 10%,61% 62%,60% 85%,51% 88%,40% 83%,39% 64%,2% 10%);clip-path:polygon(0 0,100% 0,98% 10%,61% 62%,60% 85%,51% 88%,40% 83%,39% 64%,2% 10%);}
+.envelope-open-state,.envelope-pocket {
+  height:156.4%;bottom:0;background-position-y:95.16%;
+}
+.envelope-open-state {z-index:1;opacity:0;}
+.envelope-pocket {
+  z-index:4;opacity:0;background-color:#142032;
+  -webkit-clip-path:polygon(0 42.4%,50% 74.6%,100% 42.4%,100% 100%,0 100%);
+  clip-path:polygon(0 42.4%,50% 74.6%,100% 42.4%,100% 100%,0 100%);
+}
+/* The card is a complete portrait newspaper — never a cropped landscape
+   strip. The channel ends several pixels inside the opaque envelope pocket,
+   guaranteeing that even a Safari compositing layer cannot leak below it. */
+.letter-channel {
+  position:absolute;top:var(--letter-top);left:0;right:0;bottom:var(--letter-base);
+  z-index:3;overflow:hidden;pointer-events:none;
+  -webkit-clip-path:inset(0);clip-path:inset(0);
+}
+.envelope-letter {
+  position:absolute;width:min(58%,255px);aspect-ratio:1414/2000;left:50%;bottom:0;
+  transform:translate(-50%,108%);opacity:0;
+  background:#decbab;box-shadow:0 6px 16px #0807148c;
+}
+.envelope-letter img {display:block;width:100%;height:auto;max-width:none;}
+.envelope-letter::after {content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 4px #78583b5e;}
+.opening-button-label {
+  display:inline-flex;align-items:center;gap:.8rem;margin-top:1.25rem;
+  padding:.3rem .2rem .45rem;border-bottom:1px solid #d8b77a68;
+  color:#e5c89f;font:600 .78rem/1.5 var(--sans);letter-spacing:.19em;text-transform:uppercase;
+}
+.opening-button:hover:not(:disabled) .opening-button-label {color:#fff4db;border-color:#f5d49a;}
+ .opening-button:hover:not(:disabled) .envelope-closed {filter:drop-shadow(0 15px 20px #05050bb3) drop-shadow(0 0 14px #c7a16627);}
+.invitation-opening.is-opening .opening-words {opacity:0;transform:translateY(-9px);}
+.invitation-opening.is-opening .opening-button-label {opacity:0;transition:opacity .25s;}
+.invitation-opening.is-opening .envelope-closed {animation:closed-away .34s .08s forwards;}
+.invitation-opening.is-opening .envelope-open-state,
+.invitation-opening.is-opening .envelope-pocket {animation:open-state-in .32s .1s forwards;}
+.invitation-opening.is-opening .envelope-hinged-flap {animation:flap-release .65s .04s both ease-in-out;}
+.invitation-opening.is-opening .envelope-letter {animation:letter-lift 1.12s .52s both cubic-bezier(.22,.6,.22,1);}
+.invitation-opening.is-opening.is-releasing .envelope-open-state,
+.invitation-opening.is-opening.is-releasing .envelope-pocket {animation:envelope-depart .48s ease-in forwards;}
+.invitation-opening.is-opening.is-finishing .envelope-letter {animation:letter-away .30s ease-in forwards;}
+.invitation-opening.is-dismissing {opacity:0;transition:opacity .82s ease-in-out;pointer-events:none;}
+@keyframes closed-away {from{opacity:1}to{opacity:0}}
+@keyframes open-state-in {from{opacity:0}to{opacity:1}}
+@keyframes flap-release {
+  0%{opacity:1;transform:scaleY(1);}
+  55%{opacity:1;transform:scaleY(.04);}
+  56%,100%{opacity:0;transform:scaleY(0);}
+}
+@keyframes letter-lift {
+  0%{transform:translate(-50%,108%);opacity:1;}
+  100%{transform:translate(-50%,var(--letter-lift));opacity:1;}
+}
+@keyframes envelope-depart {from{opacity:1;transform:translateY(0);}to{opacity:0;transform:translateY(20px);}}
+@keyframes letter-away {from{opacity:1;transform:translate(-50%,var(--letter-lift));}to{opacity:0;transform:translate(-50%,var(--letter-lift));}}
+/* Reduced-motion visitors still see a deliberate, gentle reveal instead of
+   a puzzling immediate jump, without moving the paper across the screen. */
+.invitation-opening.is-gentle-opening .opening-words {transform:none;opacity:0;}
+.invitation-opening.is-gentle-opening .envelope-closed,
+.invitation-opening.is-gentle-opening .envelope-hinged-flap,
+.invitation-opening.is-gentle-opening .envelope-open-state,
+.invitation-opening.is-gentle-opening .envelope-pocket {opacity:0;transition:opacity .20s;}
+.invitation-opening.is-gentle-opening .envelope-letter {transform:translate(-50%,var(--letter-lift));opacity:1;transition:opacity .22s;}
+.invitation-opening.is-gentle-opening.is-finishing .envelope-letter {opacity:0;}
+body.invitation-locked:not(.invitation-transition) .hero-copy {animation:none!important;opacity:0;}
+body.invitation-locked:not(.invitation-transition) .hero-photo-layer {opacity:0;}
+body.invitation-transition .hero-photo-layer {animation:cinematic-photo 1.15s ease both;}
+body.invitation-transition .hero-copy {animation:cinematic-title 1.2s .28s ease both;}
+@keyframes cinematic-photo {from{opacity:0}to{opacity:1}}
+@keyframes cinematic-title {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.reseal-invitation {display:table;margin:1rem auto 0;padding:0;border:0;background:none;color:var(--gold);text-decoration:underline;text-underline-offset:.3em;font-size:.94rem;}
+
+/* After the title, a restrained fixed navigation keeps every chapter and
+   soundtrack control reachable without interfering with the opening. */
+.site-header.wedding-nav {
+  position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  min-height:64px;padding:.65rem clamp(14px,3vw,40px);background:#111020ee;
+  border-bottom:1px solid #e8c99b39;backdrop-filter:blur(16px);box-shadow:0 4px 20px #07061135;
+}
+.invitation-locked .wedding-nav {display:none!important;}
+.wedding-nav .monogram {flex:none;font:1.4rem var(--serif);letter-spacing:.06em;color:#faeaf0;}
+.wedding-nav .wedding-links {
+  position:static;display:flex;flex:1;flex-wrap:nowrap;justify-content:center;align-items:center;gap:clamp(.5rem,1.6vw,1.4rem);
+  padding:0;border:0;background:none;
+}
+.wedding-nav .wedding-links a {font-size:clamp(.73rem,.89vw,.9rem);white-space:nowrap;padding:.42rem 0;line-height:1.2;}
+.wedding-nav .wedding-links a:hover,.wedding-nav .wedding-links a[aria-current="location"] {color:#efd1a3;}
+ .wedding-nav .wedding-links a[aria-current="location"] {text-decoration:underline;text-underline-offset:.35em;}
+.wedding-nav-actions {display:flex;align-items:center;gap:.7rem;flex:none;}
+.wedding-nav .music-toggle {
+  display:grid;place-items:center;width:43px;height:43px;min-height:43px;min-width:43px;padding:0;
+  position:relative;border:1px solid #dbb87c;background:transparent;color:#e9c68d;border-radius:50%;
+  cursor:pointer;font-size:1.1rem;
+}
+.wedding-nav .music-toggle[aria-pressed="true"] {color:#f5dba6;box-shadow:0 0 10px #e8c99b22;}
+.wedding-nav .music-toggle[aria-pressed="false"] .music-note {opacity:.67;}
+.wedding-nav .music-toggle[aria-pressed="false"]::after {
+  content:"";position:absolute;left:11px;right:11px;top:50%;height:1px;
+  background:#e9c68d;transform:rotate(-45deg);box-shadow:0 0 1px #121021;
+}
+.wedding-nav .music-note {font-size:1.23rem;line-height:1;}
+.wedding-nav .menu-button {
+  display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;
+  background:transparent;border:0;color:#e7c9a1;font-size:1.4rem;
+}
+.site-header.wedding-nav:not([hidden]) {animation:menu-arrive .22s ease-out both;}
+@keyframes menu-arrive {from{transform:translateY(-100%);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.wedding-footer {padding:2.5rem 1rem 2.7rem;text-align:center;}
+.wedding-footer .monogram {display:inline-block;margin:0 0 .55rem;font-size:1.55rem;}
+.wedding-footer p {margin:.25rem auto 1.25rem;}
+.wedding-footer .chapter-link {margin:1rem auto 0;}
+@media(max-width:1100px){
+  .wedding-nav .menu-button {display:flex;}
+  .wedding-nav .wedding-links {
+    display:none;position:absolute;inset:100% 0 auto;max-height:calc(100svh - 64px);overflow:auto;
+    flex-direction:column;align-items:stretch;gap:.24rem;padding:.85rem clamp(16px,5vw,48px) 1.1rem;
+    background:#161328f7;border-bottom:1px solid #e8c99b55;box-shadow:0 10px 24px #0006;
+  }
+  .wedding-nav .wedding-links.is-open {display:flex;}
+  .wedding-nav .wedding-links a {font-size:.96rem;padding:.65rem .6rem;text-align:left;}
+}
+
+/* Compact, transparent countdown ring. Its terminal point is a realistic
+   butterfly cutout from the existing garden decorations. */
+.wedding-countdown {width:min(100%,340px);margin:2rem auto 2.8rem;}
+.clock-kicker {color:var(--gold);font:italic clamp(1.15rem,2.5vw,1.55rem) var(--serif);margin:0 0 1.05rem;}
+.countdown-dial {
+  --remaining:1;--ring-x:50%;--ring-y:5%;
+  position:relative;width:clamp(206px,57vw,270px);max-width:100%;aspect-ratio:1;
+  display:grid;place-items:center;margin:0 auto;color:#f7edf1;
+}
+.countdown-ring {
+  position:absolute;inset:5%;border-radius:50%;
+  background:conic-gradient(#e5bc79 calc(var(--remaining)*1turn),#5b5268 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));
+}
+.countdown-butterfly {
+  display:block;position:absolute;z-index:2;left:var(--ring-x);top:var(--ring-y);width:clamp(35px,9vw,44px);height:auto;
+  transform:translate(-50%,-50%) rotate(-20deg);filter:drop-shadow(0 0 6px #b7a4ed75);pointer-events:none;
+}
+.countdown-reading {width:87%;position:relative;display:grid;justify-items:center;font-family:var(--serif);line-height:1.12;font-variant-numeric:tabular-nums;}
+.countdown-days {font-size:clamp(3rem,11vw,4.15rem);font-weight:400;letter-spacing:-.06em;}
+.countdown-label {font:600 .69rem/1 var(--sans);text-transform:uppercase;letter-spacing:.18em;color:#e4be83;margin:.25rem 0 .8rem;}
+.countdown-units {display:flex;align-items:flex-start;justify-content:center;gap:.35rem;}
+.countdown-units span:not(.clock-colon) {display:flex;flex-direction:column;align-items:center;}
+.countdown-units b {font-size:1.25rem;font-weight:400;line-height:1;}
+.countdown-units small {font:600 .55rem/1.2 var(--sans);letter-spacing:.09em;color:#cdbbd7;margin-top:.35rem;}
+.countdown-units .clock-colon {font-size:1.05rem;color:#c6abc3;}
+.clock-date {font:italic 1rem var(--serif);color:var(--muted);margin:1rem auto 0;}
+
+/* The newspaper front keeps its original artwork and embedded name search.
+   On a successful lookup, the same physical paper turns to its reply side. */
+#rsvp {padding-inline:clamp(10px,2vw,22px);}
+.newspaper {position:relative;width:min(100%,495px);margin:auto;isolation:isolate;perspective:1500px;container-type:inline-size;}
+.newspaper-front,.newspaper-back {
+  position:relative;transform-origin:left center;-webkit-backface-visibility:hidden;backface-visibility:hidden;
+  --deckle:polygon(.45% .35%,4% .26%,7.8% .55%,11% .16%,15% .38%,19% .12%,22% .48%,26% .19%,29% .38%,33% .13%,37.5% .49%,41% .25%,46% .52%,50% .15%,55% .36%,59% .18%,63% .51%,68% .20%,73% .36%,77% .12%,81% .45%,85% .17%,90% .38%,94% .15%,97% .48%,99.5% .30%,99.7% 4%,99.35% 8%,99.9% 12%,99.57% 16%,99.85% 20%,99.4% 24%,99.72% 28%,99.36% 33%,99.78% 38%,99.44% 42%,99.83% 47%,99.4% 52%,99.75% 57%,99.3% 62%,99.75% 67%,99.46% 72%,99.9% 77%,99.52% 82%,99.82% 87%,99.37% 92%,99.8% 96%,99.4% 99.65%,95% 99.8%,91% 99.5%,87% 99.9%,83% 99.6%,79% 99.85%,75% 99.43%,70% 99.87%,65% 99.53%,60% 99.83%,55% 99.48%,50% 99.86%,45% 99.52%,40% 99.9%,35% 99.58%,30% 99.82%,25% 99.46%,20% 99.8%,15% 99.52%,10% 99.85%,5% 99.5%,.42% 99.72%,.2% 96%,.48% 91%,.12% 87%,.42% 82%,.17% 77%,.52% 72%,.24% 67%,.45% 62%,.15% 57%,.5% 52%,.22% 47%,.5% 42%,.17% 37%,.45% 32%,.22% 27%,.5% 22%,.15% 17%,.4% 12%,.12% 7%,.52% 3%);
+  -webkit-clip-path:var(--deckle);clip-path:var(--deckle);
+}
+.newspaper {box-shadow:0 16px 40px #07060e53;}
+.newspaper-front::after,.newspaper-back::after {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
+  box-shadow:inset 0 0 8px #65422048,inset 0 0 2px #4b2c1566;
+}
+.newspaper-artwork {display:block;width:100%;height:auto;}
+.newspaper-lookup {
+  position:absolute;left:61.5%;right:7.9%;top:81.8%;display:grid;gap:clamp(4px,1cqw,7px);margin:0;
+  font-family:var(--serif);color:#231c14;line-height:1.1;
+}
+.newspaper-lookup input {
+  margin:0;min-width:0;width:100%;height:clamp(35px,11cqw,48px);
+  padding:4px clamp(4px,1cqw,9px);font:clamp(16px,4.1cqw,19px)/1.1 var(--serif);
+  color:#231c14;background:#f7e9d1b0;border:1px solid #5e4b38;border-radius:0;color-scheme:light;
+}
+.newspaper-lookup input::placeholder {color:#655341;opacity:1;}
+.newspaper-lookup button {
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;
+  width:100%;height:clamp(36px,11cqw,49px);padding:2px 1px;margin:0;
+  border-radius:0;border:1px solid #171720;background:#1a2134;color:#f9ebd4;
+  font:600 clamp(11px,3.75cqw,15px)/1.05 var(--serif);white-space:nowrap;
+}
+.newspaper-lookup button small {font:400 clamp(9px,2.75cqw,12px)/1.1 var(--serif);}
+.newspaper-lookup button:hover {background:#354051;color:#fff1db;}
+.newspaper-lookup input:focus-visible,.newspaper-lookup button:focus-visible,.newspaper-back input:focus-visible,.newspaper-back button:focus-visible,.newspaper-back select:focus-visible,.newspaper-back textarea:focus-visible {outline:2px solid #4a4169;outline-offset:2px;}
+.newspaper-front.page-turn-out,.newspaper-back.page-turn-out {animation:page-turn-away .32s cubic-bezier(.45,.05,.7,.45) forwards;pointer-events:none;}
+.newspaper-front.page-turn-in,.newspaper-back.page-turn-in {animation:page-turn-back .39s cubic-bezier(.18,.55,.2,1) both;}
+@keyframes page-turn-away {0%{transform:rotateY(0);filter:brightness(1);}100%{transform:rotateY(-90deg);filter:brightness(.72);}}
+@keyframes page-turn-back {0%{transform:rotateY(87deg);filter:brightness(.78);}100%{transform:rotateY(0);filter:brightness(1);}}
+.newspaper-back {
+  min-height:calc(100cqw * 2000 / 1414);padding:clamp(17px,6.5cqw,34px);
+  color:#251c14;color-scheme:light;background:
+    radial-gradient(ellipse at 50% 42%,#fff0d233,transparent 69%),
+    radial-gradient(ellipse at 3% 0,#a07a3f32,transparent 52%),
+    radial-gradient(ellipse at 96% 100%,#a4824b3b,transparent 57%),
+    linear-gradient(145deg,#e5d0ad,#ead9bc 48%,#ddc59e);
+  font-family:var(--serif);text-align:center;
+  display:flex;flex-direction:column;
+}
+.newspaper-masthead {
+  display:flex;justify-content:space-between;align-items:center;gap:.35rem;
+  font-size:clamp(.66rem,3.1cqw,.91rem);padding-bottom:.5rem;border-bottom:3px solid #281f15;white-space:nowrap;
+}
+#rsvp-reply-title {color:#1d160f;font:500 clamp(2.75rem,11cqw,4.15rem)/1.08 var(--serif);letter-spacing:-.06em;margin:.5rem 0;}
+.newspaper-rule {border-top:3px solid #291e14;border-bottom:1px solid #291e14;height:7px;margin:.1rem 0 .55rem;}
+.newspaper-subtitle {font:600 clamp(.68rem,3.2cqw,.9rem)/1.35 var(--serif);letter-spacing:.06em;text-transform:uppercase;margin:.4rem 0;color:#35271b;}
+.newspaper-status {font-size:clamp(.91rem,3.6cqw,1.05rem);line-height:1.45;margin:.85rem 0 0;color:#413225;}
+.newspaper-status:empty {display:none;}
+.newspaper-back .rsvp-form {width:100%;max-width:none;margin:.9rem 0 1rem;}
+.newspaper-back #household .subtle {color:#4b3625;font-size:.93rem;line-height:1.45;overflow-wrap:anywhere;}
+.newspaper-back .rsvp-form fieldset {border:0;border-top:1px solid #837056;padding:.75rem 0 .3rem;margin:.9rem 0;text-align:left;min-width:0;}
+.newspaper-back .rsvp-form legend {color:#2a2017;font:600 1.3rem/1.12 var(--serif);padding:0 .5rem 0 0;max-width:100%;overflow-wrap:anywhere;}
+.newspaper-back .rsvp-form label {color:#3d2b1d;font-size:.94rem;margin:.65rem 0 .8rem;}
+.newspaper-back .rsvp-form select,.newspaper-back .rsvp-form textarea {
+  color:#231a12;background:#fff5e280;border:1px solid #8d7556;border-radius:0;
+  font:16px/1.3 var(--serif);padding:.65rem;margin-top:.3rem;
+}
+.newspaper-back .rsvp-form textarea {min-height:66px;resize:vertical;}
+.newspaper-back .button {background:#1a2134;color:#f8e9ce;border:1px solid #2b2630;border-radius:0;padding:.65rem 1.1rem;font:600 1rem/1.25 var(--serif);}
+.newspaper-back .button:hover {background:#354051;}
+.newspaper-back #rsvp-reset.newspaper-back-link {
+  display:block;margin:auto auto 0;padding:.8rem .25rem .2rem;border:0;background:transparent;
+  color:#25190f;font-size:.95rem;font-weight:600;text-decoration:underline;text-underline-offset:.24em;
+}
+.newspaper-back #rsvp-reset.newspaper-back-link:hover {color:#594027;}
+.newspaper-confirmation {display:grid;justify-items:center;gap:.5rem;flex:1;align-content:center;padding:1.5rem 0;}
+.newspaper-confirmation h4 {font:400 2rem/1.12 var(--serif);color:#251c14;margin:0;}
+.newspaper-confirmation p {color:#4b3625;margin:.3rem 0;}
+.rsvp-custom-message {max-width:38rem;margin:1rem auto 0;color:var(--muted);}
+#rsvp-status {max-width:38rem;margin:1rem auto;color:var(--gold);}
+#rsvp-status:empty {display:none;}
+#rsvp-reply-title:focus {outline:none;}
+@media(min-width:768px){
+  .newspaper {width:min(100%,495px,max(365px,calc((100svh - 100px)*.707)));}
+}
+@media(max-width:480px){
+  .opening-content {padding-inline:0;}
+  .opening-butterfly.blue-one {left:4%;top:12%;}
+  .opening-butterfly.cream-one {right:3%;top:19%;}
+  .opening-butterfly.cream-two {left:6%;bottom:16%;}
+  .opening-butterfly.blue-two {right:5%;bottom:9%;}
+  .opening-button {width:min(100%,420px);}
+  .newspaper-lookup {left:61%;right:7.4%;top:81.65%;gap:4px;}
+}
+@media(max-width:340px){
+  .newspaper-lookup input {height:34px;padding-inline:3px;}
+  .newspaper-lookup button {height:35px;}
+  .newspaper-lookup button small {font-size:9px;}
+
+}
+@media(max-height:560px) and (orientation:landscape){
+  .invitation-opening {padding-block:8px;}
+  #opening-title {font-size:2.55rem;margin-bottom:.1em;}
+  .opening-kicker {font-size:.61rem;margin:0 0 .2rem;}
+  .opening-names {font-size:1.35rem;margin:0;}
+  .opening-date {font-size:.65rem;margin:.3rem 0 0;}
+  .opening-words {margin-bottom:.5rem;}
+  .opening-button {width:min(100%,330px);}
+  .opening-button-label {margin-top:.5rem;}
+}
+@keyframes paper-mobile-out {from{transform:scaleX(1);opacity:1;}to{transform:scaleX(.035);opacity:.55;}}
+@keyframes paper-mobile-in {from{transform:scaleX(.035);opacity:.55;}to{transform:scaleX(1);opacity:1;}}
+@keyframes paper-fade-out {from{opacity:1}to{opacity:0}}
+@keyframes paper-fade-in {from{opacity:0}to{opacity:1}}
+@keyframes mobile-light-twinkle {0%,100%{opacity:.18}45%{opacity:.78}72%{opacity:.4}}
+@keyframes calm-light-twinkle {0%,100%{opacity:.27}50%{opacity:.49}}
+@media(max-width:800px) {
+  .newspaper {perspective:none;}
+  .newspaper-front,.newspaper-back {-webkit-backface-visibility:visible;backface-visibility:visible;}
+  .newspaper-front.page-turn-out,.newspaper-back.page-turn-out {animation:paper-mobile-out .32s ease-in both;}
+  .newspaper-front.page-turn-in,.newspaper-back.page-turn-in {animation:paper-mobile-in .39s ease-out both;}
+}
+@media(max-width:800px) and (prefers-reduced-motion:no-preference) {
+  .garden-scroll-lights .garden-light,.garden-light.canopy-bulb {
+    animation-name:mobile-light-twinkle;animation-timing-function:ease-in-out;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .invitation-opening.is-dismissing {transition:opacity .35s;}
+  .opening-words {transition:opacity .20s;transform:none!important;}
+  .garden-scroll-lights .garden-light,.garden-light.canopy-bulb {animation:calm-light-twinkle 7s var(--delay,0s) ease-in-out infinite!important;transform:translate(-50%,-50%);}
+  .invitation-opening.is-gentle-opening .envelope-letter {transition:opacity .22s;}
+  .newspaper-front.page-turn-out,.newspaper-back.page-turn-out {animation:paper-fade-out .15s ease-out both!important;}
+  .newspaper-front.page-turn-in,.newspaper-back.page-turn-in {animation:paper-fade-in .18s ease-in both!important;}
+}
+#countdown-date {
+  display: none;
+}
