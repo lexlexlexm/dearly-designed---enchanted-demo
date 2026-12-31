@@ -1,26 +1,170 @@
-# The Enchanted — Vow & Velvet portfolio demo
+# The Enchanted | Wedding Website Demo
 
-A standalone fictional wedding for Amelia & Julian, derived from the supplied wedding website design. The original visual experience (envelope animation, fairy lights, butterflies, antique gallery, wedding party, countdown, newspaper RSVP and editorial dashboard) is preserved. All couple details, party biographies, gallery/party images, registry, wedding location and guest records are fictional examples. No original private data or production database code is included.
+An interactive, fully customized wedding website showcasing the Bespoke Collection. This portfolio demonstration features the fictional wedding of Amelia and Julian and is inspired by a romantic, celestial garden aesthetic.
 
-## Demo credentials
+## Features
 
-- Email: demo@example.com
-- Password: WeddingDemo2027!
-- Guest lookup: Emma Rose (returning household), Penelope Miles (pending individual). The guest dashboard starts with 70 invited, 50 attending, 6 declined, 14 awaiting responses.
-- The demo authentication is deliberately simulated, not a security boundary. Do not enter real personal data.
-- RSVP and admin edits share browser-local state. Reset demo data in the dashboard to return to the original seed. Changes do not sync across browsers or devices.
+- Animated envelope opening with reseal functionality
+- Responsive desktop and mobile layouts
+- Cinematic wedding introduction
+- Interactive, museum-inspired photo gallery
+- Animated butterflies and fairy lights
+- Live wedding countdown
+- Wedding timeline and dress code
+- Wedding party profiles
+- Travel information and FAQs
+- Newspaper-style interactive RSVP
+- Guest name lookup with typo tolerance
+- Household RSVP management
+- Returning guest RSVP editing
+- Add to Calendar functionality
+- Sample registry
+- Interactive administration dashboard
+- Downloadable invitation QR code
 
-## Run and deploy
+## Demo Administration
 
-1. Run `npm test` to test the local backend.
-2. Run `npm run build` to copy public files into `dist`.
-3. Serve `dist` with an HTTP server (e.g. `npx serve dist` or `python -m http.server --directory dist 8080`).
-4. GitHub Pages: push the contents of this ZIP to a new repository, set Pages Source to GitHub Actions, and allow the included workflow to deploy from main. Assets are compatible with repository subpaths. Cloudflare Pages: configure build command `npm run build`, output directory `dist`, no bindings or environment variables.
+The administration dashboard includes 70 fictional guests with prepopulated RSVP responses and dietary requirements.
 
-The original commercial song was removed, so the soundtrack control is hidden until a permitted soundtrack is configured. File uploads are disabled, but the website editor accepts image URLs. The registry is a fictional preview, directions show the sample region, and the invitation link and downloadable QR code use the current deployment URL. No email services, payment services, database or analytics are connected.
+### Demo Credentials
 
-Photographs are original AI-generated illustrative images rather than real couple or wedding-party photos. Decorative artwork supplied with the original project is retained. Do not use this simulated authentication for production weddings.
+| Field | Value |
+|---|---|
+| Email | demo@example.com |
+| Password | WeddingDemo2027! |
 
-## Reusable demo backend
+### Initial Guest Statistics
 
-`public/demo-data.js` contains the seed, local data store, lookup/RSVP logic and simulated admin routes. The site-specific localStorage key prevents collisions. Copy this module to other portfolio demos and update the key for each collection. The `public/content.json` file has the editable initial wedding details.
+| Status | Count |
+|---|---:|
+| Invited | 70 |
+| Attending | 50 |
+| Declined | 6 |
+| Awaiting response | 14 |
+| Response rate | 80% |
+
+### Example Guest Lookup
+
+- Emma Rose — returning guest with an existing RSVP
+- Penelope Miles — guest awaiting a response
+
+### Administration Features
+
+- Interactive RSVP analytics
+- Guest search and filtering
+- Add, edit and remove guests
+- Modify and reset individual RSVPs
+- CSV guest list import and export
+- Dietary requirements and catering reports
+- Website content editor
+- Downloadable invitation QR code
+- Reset demo data
+
+## Demo Data and Authentication
+
+This website is a standalone demonstration and does not require an external database or backend service.
+
+Guest information and website content changes are stored locally in the visitor's browser using localStorage.
+
+The administration login is simulated for demonstration purposes and is not intended to provide production-level authentication.
+
+Visitors can reset the demonstration to restore the original guest list and website content.
+
+## Project Structure
+
+    public/
+    ├── admin/
+    ├── frames/
+    ├── gallery/
+    ├── invitation/
+    ├── media/
+    ├── registry/
+    ├── admin.js
+    ├── admin-dashboard.css
+    ├── content.json
+    ├── demo-data.js
+    ├── demo-qr.js
+    ├── garden.js
+    ├── index.html
+    ├── invitation.css
+    ├── invitation.js
+    ├── museum-gallery.json
+    ├── style.css
+    └── wedding.js
+
+    scripts/
+    └── build.mjs
+
+    tests/
+    └── demo.test.mjs
+
+## Deployment — Cloudflare Pages
+
+This project is designed for static deployment through Cloudflare Pages.
+
+### Build Configuration
+
+| Setting | Value |
+|---|---|
+| Framework preset | None |
+| Production branch | main |
+| Build command | npm run build |
+| Build output directory | dist |
+| Root directory | Default |
+| Environment variables | Not required |
+| Database bindings | Not required |
+
+The build command copies the public directory into the dist directory.
+
+### Local Development
+
+Run the build:
+
+    npm run build
+
+Serve the generated files locally:
+
+    python -m http.server 8080 --directory dist
+
+Open http://localhost:8080 in your browser.
+
+### Testing
+
+Run the automated demo functionality tests:
+
+    npm test
+
+## Customization
+
+| File | Purpose |
+|---|---|
+| content.json | Wedding details, biographies and general content |
+| demo-data.js | Sample guest list, credentials and simulated backend |
+| museum-gallery.json | Gallery photographs and layout information |
+| style.css | Main website styling |
+| invitation.css | Envelope animation and newspaper invitation styling |
+| admin-dashboard.css | Administration dashboard styling |
+| media/ | Wedding party photographs and supporting imagery |
+| gallery/ | Engagement photographs |
+| invitation/ | Digital invitation artwork |
+
+## Privacy and Demonstration Limitations
+
+All names, guest records, wedding details and couple photographs
+are fictional or illustrative.
+
+This demonstration does not collect or transmit real RSVP submissions.
+Changes are stored on the visitor's device and do not synchronize
+across browsers or devices.
+
+File uploads, production authentication and external database
+connections are intentionally disabled.
+
+The example registry does not process purchases, and no commercial
+soundtrack is included.
+
+## Portfolio
+
+The Enchanted is an example of a completely customized wedding website,
+showcasing interactive digital invitations, personalized visual
+storytelling and comprehensive wedding guest management.
